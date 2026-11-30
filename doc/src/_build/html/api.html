@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Application Programming Interface (API) &mdash; hdlregression 1.7.2 documentation</title>
+  <title>Application Programming Interface (API) &mdash; hdlregression 1.8.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=908dc885"></script>
+      <script src="_static/documentation_options.js?v=b51e6972"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -292,6 +292,17 @@ can be called several times in the regressions script, addressing the same or a 
 <span class="n">hr</span><span class="o">.</span><span class="n">add_files</span><span class="p">(</span><span class="s2">"../backend/my_design.sdf"</span><span class="p">,</span> <span class="s2">"my_design_lib"</span><span class="p">,</span> <span class="n">hdl_version</span><span class="o">=</span><span class="s1">'2008'</span><span class="p">,</span> <span class="n">netlist_inst</span><span class="o">=</span><span class="s1">'/my_testnech/i_test_harness/i_dut'</span><span class="p">)</span>
 
 <span class="n">hr</span><span class="o">.</span><span class="n">add_files</span><span class="p">(</span><span class="s2">"../src/*.vhd"</span><span class="p">,</span> <span class="n">code_coverage</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For VHDL files, <code class="docutils literal notranslate"><span class="pre">hdl_version</span></code> selects the language revision, for example
+<code class="docutils literal notranslate"><span class="pre">&quot;1993&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;2008&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;2019&quot;</span></code>. Availability depends on the simulator
+and its version. For Verilog files, ModelSim/Questa supports <code class="docutils literal notranslate"><span class="pre">&quot;2001&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;2005&quot;</span></code>: the former enables <code class="docutils literal notranslate"><span class="pre">-vlog01compat</span></code>, while the latter uses the
+compiler’s default Verilog mode. If no version is specified, the existing
+simulator defaults are retained. Explicit Verilog version selection is not
+supported for other simulators.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hr</span><span class="o">.</span><span class="n">add_files</span><span class="p">(</span><span class="s2">"../src/testbench.vhd"</span><span class="p">,</span> <span class="n">hdl_version</span><span class="o">=</span><span class="s2">"2019"</span><span class="p">)</span>
+<span class="n">hr</span><span class="o">.</span><span class="n">add_files</span><span class="p">(</span><span class="s2">"../src/design.v"</span><span class="p">,</span> <span class="n">hdl_version</span><span class="o">=</span><span class="s2">"2005"</span><span class="p">)</span>  <span class="c1"># ModelSim/Questa</span>
 </pre></div>
 </div>
 <p><strong>Example 2: with library name</strong></p>

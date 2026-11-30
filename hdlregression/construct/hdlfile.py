@@ -290,7 +290,7 @@ class VHDLFile(HDLFile):
         """
         Return a list of compile options for this file.
             Params:
-              simulator(str): simulator type name (GHDL, MODELSIM, NVC, ACTICE-HDL, RIVIERA-PRO)
+              simulator(str): simulator name
 
             Returns:
               com_options(str): simulator options for file.
@@ -300,7 +300,14 @@ class VHDLFile(HDLFile):
 
         # User defined hdl_version set
         if simulator.upper() == "GHDL":
-            if hdl_version not in ["87", "93", "02", "08"]:
+            hdl_version = {
+                "1987": "87",
+                "1993": "93",
+                "2002": "02",
+                "2008": "08",
+                "2019": "19",
+            }.get(hdl_version, hdl_version)
+            if hdl_version not in ["87", "93", "02", "08", "19"]:
                 hdl_version = "08"
             if self.com_options:
                 self.com_options = [
@@ -312,6 +319,10 @@ class VHDLFile(HDLFile):
                     directive.replace("--std=08", "--std=%s" % (hdl_version))
                     for directive in default_com_options
                 ]
+            if self.com_options and not any(
+                option.startswith("--std=") for option in self.com_options
+            ):
+                self.com_options.append("--std=%s" % hdl_version)
 
         elif simulator.upper() in ["ACTIVE-HDL", "RIVIERA-PRO"]:
             if not hdl_version:
@@ -326,10 +337,13 @@ class VHDLFile(HDLFile):
                     directive.replace("-2008", "-%s" % (hdl_version))
                     for directive in default_com_options
                 ]
-
         else:
             if not hdl_version:
                 hdl_version = "2008"
+            if simulator.upper() == "MODELSIM":
+                hdl_version = {"1987": "87", "1993": "93"}.get(
+                    hdl_version, hdl_version
+                )
             if self.com_options:
                 self.com_options = [
                     directive.replace("-2008", "-%s" % (hdl_version))
@@ -340,6 +354,15 @@ class VHDLFile(HDLFile):
                     directive.replace("-2008", "-%s" % (hdl_version))
                     for directive in default_com_options
                 ]
+            if (
+                simulator.upper() == "MODELSIM"
+                and self.com_options
+                and not any(
+                    option in ("-87", "-93", "-2002", "-2008", "-2019")
+                    for option in self.com_options
+                )
+            ):
+                self.com_options.append("-%s" % hdl_version)
 
         return self.com_options
 
@@ -451,12 +474,24 @@ class VerilogFile(HDLFile):
             Returns:
               com_options(str): simulator options for file.
         """
-        hdl_version = self.get_hdl_version()
         default_com_options = self.project.settings.get_com_options(hdl_lang="verilog")
-        if self.com_options is not None:
-            return self.com_options
-        else:
-            return default_com_options
+        options = self.com_options if self.com_options is not None else default_com_options
+        hdl_version = self.get_hdl_version()
+
+        if hdl_version not in (None, "2008", "2001", "2005"):
+            raise ValueError("Unsupported Verilog version: %s" % hdl_version)
+        if hdl_version in ("2001", "2005"):
+            if simulator.upper() != "MODELSIM":
+                raise ValueError(
+                    "Verilog version selection is not supported for %s" % simulator
+                )
+            if "-sv" in options:
+                raise ValueError("Verilog version selection conflicts with -sv")
+            options = [option for option in options if option != "-vlog01compat"]
+            if hdl_version == "2001":
+                options.append("-vlog01compat")
+
+        return options
 
     def check_file_type(self, filetype) -> bool:
         if filetype.lower() == "verilog":

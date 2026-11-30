@@ -207,7 +207,7 @@ class TestBuilder:
             # ------------------------------------
             if is_verilog_testbench(tb) is True:
                 api_selected_gc_list = [
-                    (generic, value) for _, (generic, value) in api_selected_gc_list
+                    [generic, value] for _, (generic, value) in api_selected_gc_list
                 ]
 
                 tc_gc_selected = user_has_selected_sequencer_testcase(

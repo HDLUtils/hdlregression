@@ -355,4 +355,150 @@ def test_remove_file_with_path(sim_env, tb_path):
     file_list = hr.get_file_list()
 
     assert "my_tb_arch_2.vhd" not in file_list, "Found in list: {}".format(file_list)
-    
+
+
+@pytest.mark.parametrize(
+    "simulator,executable,version,option,conditional",
+    [
+        ("GHDL", "ghdl", "1987", "--std=87", False),
+        ("GHDL", "ghdl", "1993", "--std=93", False),
+        ("GHDL", "ghdl", "2002", "--std=02", False),
+        ("GHDL", "ghdl", "2008", "--std=08", False),
+        ("GHDL", "ghdl", "2019", "--std=19", False),
+        ("NVC", "nvc", "1993", "--std=93", False),
+        ("NVC", "nvc", "2002", "--std=02", False),
+        ("NVC", "nvc", "2008", "--std=08", False),
+        ("NVC", "nvc", "2019", "--std=19", False),
+        ("NVC", "nvc", "2019", "--std=19", True),
+        ("MODELSIM", "vsim", "1993", "-93", False),
+        ("MODELSIM", "vsim", "2002", "-2002", False),
+        ("MODELSIM", "vsim", "2008", "-2008", False),
+        ("MODELSIM", "vsim", "2019", "-2019", False),
+    ],
+)
+def test_vhdl_version(
+    simulator, executable, version, option, conditional, tmp_path, monkeypatch
+):
+    if not shutil.which(executable):
+        pytest.skip(f"{simulator} not installed")
+
+    testbench = tmp_path / "tb_language_version.vhd"
+    if conditional:
+        statements = (
+            '`if VHDL_VERSION = "2019" then\n'
+            '        assert false report "PASS VHDL 2019" severity note;\n'
+            '`else\n'
+            '        assert false report "Wrong VHDL version" severity error;\n'
+            '`end if'
+        )
+    else:
+        statements = f'assert false report "PASS VHDL {version}" severity note;'
+    testbench.write_text(
+        "--HDLRegression:tb\n"
+        "entity tb_language_version is end tb_language_version;\n"
+        "architecture test of tb_language_version is\n"
+        "begin\n"
+        "    process begin\n"
+        f"        {statements}\n"
+        "        wait;\n"
+        "    end process;\n"
+        "end test;\n"
+    )
+
+    if version == "2019":
+        probe = tmp_path / "probe"
+        probe.mkdir()
+        if simulator == "MODELSIM":
+            if not shutil.which("vlib") or not shutil.which("vcom"):
+                pytest.skip("ModelSim compiler tools not installed")
+            subprocess.run(["vlib", "work"], cwd=probe, check=True, capture_output=True)
+            command = ["vcom", "-2019", str(testbench)]
+        elif simulator == "GHDL":
+            command = ["ghdl", "-a", "--std=19", str(testbench)]
+        else:
+            command = ["nvc", "--std=19", "-a", str(testbench)]
+        result = subprocess.run(command, cwd=probe, capture_output=True, text=True)
+        if result.returncode:
+            pytest.skip(f"{simulator} cannot compile this VHDL-2019 test: {result.stderr.strip()}")
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", [sys.argv[0]])
+    hr = HDLRegression(simulator=simulator)
+    hr.settings.set_sim_path(str(tmp_path))
+    hr.settings.set_script_path(str(tmp_path))
+    hr.add_files(str(testbench), "version_lib", hdl_version=version)
+    hr.set_result_check_string(f"PASS VHDL {version}")
+
+    assert hr.start() == 0
+    passed, failed, not_run = hr.get_results()
+    assert len(passed) == 1
+    assert not failed
+    assert not not_run
+
+    hdlfile = hr._get_library_object("version_lib").get_hdlfile_list()[0]
+    if simulator == "MODELSIM":
+        assert option in hr.runner._get_compile_call(hdlfile)
+    else:
+        assert option in hr.runner._get_simulator_call(hdlfile=hdlfile)
+        module = hdlfile.get_tb_modules()[0]
+        assert option in hr.runner._get_simulator_call(module=module, elab_run=True)
+
+
+@pytest.mark.parametrize(
+    "version,option,com_options",
+    [
+        ("1987", "-87", None),
+        ("1993", "-93", None),
+        ("2008", "-2008", None),
+        ("2019", "-2019", None),
+        ("2019", "-2019", ["-quiet"]),
+    ],
+)
+def test_modelsim_vhdl_version_compile_option(
+    version, option, com_options, tmp_path, monkeypatch
+):
+    from hdlregression.settings import SimulatorDetector
+
+    monkeypatch.setattr(
+        SimulatorDetector, "_validate_simulator_installed", lambda self, name: None
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", [sys.argv[0]])
+    testbench = tmp_path / "empty.vhd"
+    testbench.write_text("entity empty is end empty;\n")
+    hr = HDLRegression(simulator="modelsim")
+    hr.add_files(
+        str(testbench), "version_lib", hdl_version=version, com_options=com_options
+    )
+    hr._prepare_libraries()
+    hr._setup_simulation_runner()
+    hdlfile = hr._get_library_object("version_lib").get_hdlfile_list()[0]
+
+    command = hr.runner._get_compile_call(hdlfile)
+    assert option in command
+    if com_options:
+        assert "-quiet" in command
+
+
+def test_ghdl_vhdl_version_with_custom_compile_options(tmp_path, monkeypatch):
+    from hdlregression.settings import SimulatorDetector
+
+    monkeypatch.setattr(
+        SimulatorDetector, "_validate_simulator_installed", lambda self, name: None
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", [sys.argv[0]])
+    testbench = tmp_path / "empty.vhd"
+    testbench.write_text("entity empty is end empty;\n")
+    hr = HDLRegression(simulator="ghdl")
+    hr.settings.set_sim_path(str(tmp_path))
+    hr.add_files(
+        str(testbench), "version_lib", hdl_version="1993", com_options=["--warn-no-hide"]
+    )
+    hr._prepare_libraries()
+    hr._setup_simulation_runner()
+    hdlfile = hr._get_library_object("version_lib").get_hdlfile_list()[0]
+
+    command = hr.runner._get_simulator_call(hdlfile=hdlfile)
+    assert "--std=93" in command
+    assert "--warn-no-hide" in command

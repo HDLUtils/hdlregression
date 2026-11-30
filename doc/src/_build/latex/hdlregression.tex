@@ -65,8 +65,8 @@
 
 
 \title{hdlregression}
-\date{Nov 28, 2026}
-\release{1.7.2}
+\date{Nov 30, 2026}
+\release{1.8.0}
 \author{UVVM}
 \newcommand{\sphinxlogo}{\vbox{}}
 \renewcommand{\releasename}{Release}
@@ -808,6 +808,20 @@ optional
 \PYG{n}{hr}\PYG{o}{.}\PYG{n}{add\PYGZus{}files}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{../backend/my\PYGZus{}design.sdf}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{my\PYGZus{}design\PYGZus{}lib}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,} \PYG{n}{hdl\PYGZus{}version}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{2008}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{,} \PYG{n}{netlist\PYGZus{}inst}\PYG{o}{=}\PYG{l+s+s1}{\PYGZsq{}}\PYG{l+s+s1}{/my\PYGZus{}testnech/i\PYGZus{}test\PYGZus{}harness/i\PYGZus{}dut}\PYG{l+s+s1}{\PYGZsq{}}\PYG{p}{)}
 
 \PYG{n}{hr}\PYG{o}{.}\PYG{n}{add\PYGZus{}files}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{../src/*.vhd}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,} \PYG{n}{code\PYGZus{}coverage}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{)}
+\end{sphinxVerbatim}
+
+\sphinxAtStartPar
+For VHDL files, \sphinxcode{\sphinxupquote{hdl\_version}} selects the language revision, for example
+\sphinxcode{\sphinxupquote{"1993"}}, \sphinxcode{\sphinxupquote{"2008"}} or \sphinxcode{\sphinxupquote{"2019"}}. Availability depends on the simulator
+and its version. For Verilog files, ModelSim/Questa supports \sphinxcode{\sphinxupquote{"2001"}} and
+\sphinxcode{\sphinxupquote{"2005"}}: the former enables \sphinxcode{\sphinxupquote{\sphinxhyphen{}vlog01compat}}, while the latter uses the
+compiler’s default Verilog mode. If no version is specified, the existing
+simulator defaults are retained. Explicit Verilog version selection is not
+supported for other simulators.
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYG{n}{hr}\PYG{o}{.}\PYG{n}{add\PYGZus{}files}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{../src/testbench.vhd}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,} \PYG{n}{hdl\PYGZus{}version}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{2019}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{hr}\PYG{o}{.}\PYG{n}{add\PYGZus{}files}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{../src/design.v}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{,} \PYG{n}{hdl\PYGZus{}version}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{2005}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{)}  \PYG{c+c1}{\PYGZsh{} ModelSim/Questa}
 \end{sphinxVerbatim}
 
 \sphinxAtStartPar

@@ -149,7 +149,7 @@ class HDLRegression:
         :type filename: str
         :param library_name: Name of library to add file
         :type library_name: str
-        :param hdl_version: VHDL version to use with file
+        :param hdl_version: VHDL version, or Verilog version for ModelSim/Questa
         :type hdl_version: str
         :param com_options: Compile options to use with file
         :type com_options: str

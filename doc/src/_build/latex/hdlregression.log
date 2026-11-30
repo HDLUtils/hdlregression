@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.20)  28 NOV 2026 07:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.20)  30 NOV 2026 13:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -952,392 +952,392 @@ pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
 .12.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.846 \begin{sphinxadmonition}{note}{Note:}
+l.854 \begin{sphinxadmonition}{note}{Note:}
                                            
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
 .13.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.846 \begin{sphinxadmonition}{note}{Note:}
+l.854 \begin{sphinxadmonition}{note}{Note:}
                                            ]
 LaTeX Font Info:    Trying to load font information for U+fontawesome7free5 on 
-input line 872.
+input line 886.
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/fontawesome7/ufontawesome7free5.f
 d)
 LaTeX Font Info:    Trying to load font information for U+fontawesome7free2 on 
-input line 878.
+input line 892.
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/fontawesome7/ufontawesome7free2.f
 d) [12{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/fontawesome7/fa7free5
 _solid.enc}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/fontawesome7/fa7
 free2_regular.enc}] [13
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.18.1}) has been already used, duplicate ignored
+.19.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1425 \end{sphinxVerbatim}
-                           ]
-Underfull \hbox (badness 10000) in paragraph at lines 1515--1515
+l.1433 \begin{sphinxVerbatim}
+                             [commandchars=\\\{\}]]
+Underfull \hbox (badness 10000) in paragraph at lines 1529--1529
 []\T1/qtm/m/n/10 Mod-el-Sim
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1515--1515
+Underfull \hbox (badness 10000) in paragraph at lines 1529--1529
 []\T1/qtm/m/n/10 Mod-el-Sim (Ver-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1515--1515
+Underfull \hbox (badness 10000) in paragraph at lines 1529--1529
 []\T1/qtm/m/n/10 [^^P-2008^^Q, ^^P-nowarn^^Q, ^^PCOMP96_0564^^Q, ^^P-nowarn^^Q,
  ^^PCOMP96_0048^^Q, ^^P-nowarn^^Q,
  []
 
 [14] [15] [16
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.23.5}) has been already used, duplicate ignored
+.24.5}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.2131 \begin{sphinxadmonition}{note}{Note:}
+l.2145 \begin{sphinxadmonition}{note}{Note:}
                                             ] [17] [18] [19] [20] [21] [22
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.43.1}) has been already used, duplicate ignored
+.44.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.3429 \end{sphinxadmonition}
+l.3443 \end{sphinxadmonition}
                              ] [23]
 Package hyperref Info: bookmark level for unknown literalblock defaults to 0 on
- input line 3677.
+ input line 3691.
  [24
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.50.5}) has been already used, duplicate ignored
+.51.5}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.3708 \item {
+l.3722 \item {
               }]
-Overfull \hbox (20.1075pt too wide) in paragraph at lines 3817--3817
+Overfull \hbox (20.1075pt too wide) in paragraph at lines 3831--3831
 []\T1/qtm/m/n/10 ^^PMOD-EL-SIM^^Q/^^QGHDL^^Q/^^QNVC^^Q/^^QRIVIERA_PRO^^Q 
  []
 
 
-Overfull \hbox (20.1075pt too wide) detected at line 3817
+Overfull \hbox (20.1075pt too wide) detected at line 3831
 []\T1/qtm/m/n/10 ^^PMOD-EL-SIM^^Q/^^QGHDL^^Q/^^QNVC^^Q/^^QRIVIERA_PRO^^Q 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 3817--3817
+Underfull \hbox (badness 10000) in paragraph at lines 3831--3831
 []\T1/qtm/b/n/10 manda-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 3817--3817
+Underfull \hbox (badness 10000) in paragraph at lines 3831--3831
 []\T1/qtm/m/n/10 sim-u-la-
  []
 
 
-Underfull \hbox (badness 10000) detected at line 3817
+Underfull \hbox (badness 10000) detected at line 3831
 []\T1/qtm/m/n/10 sim-u-la-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 3817--3817
+Underfull \hbox (badness 10000) in paragraph at lines 3831--3831
 []\T1/qtm/m/it/10 sim-u-la-tor_executable_path
  []
 
 
-Underfull \hbox (badness 5403) in paragraph at lines 3817--3817
+Underfull \hbox (badness 5403) in paragraph at lines 3831--3831
 []\T1/qtm/m/it/10 com-pile op-tionss \T1/qtm/m/n/10 (string/list of
  []
 
 [25
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.52.3}) has been already used, duplicate ignored
+.53.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.3862 \begin{sphinxVerbatim}
+l.3876 \begin{sphinxVerbatim}
                              [commandchars=\\\{\}]] [26] [27] [28]
 Chapter 5.
 
-Underfull \hbox (badness 10000) in paragraph at lines 4514--4514
+Underfull \hbox (badness 10000) in paragraph at lines 4528--4528
 []\T1/qtm/m/n/10 -tc [LIB] TB_ENTITY
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 4514--4514
+Underfull \hbox (badness 10000) in paragraph at lines 4528--4528
 []\T1/qtm/m/n/10 ^^Utest-Case [LIB] TB_ENTITY
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 4514--4514
+Underfull \hbox (badness 10000) in paragraph at lines 4528--4528
 []\T1/qtm/m/n/10 Save wlf file af-ter sim
  []
 
 [29
 
 ]
-<full_regression.png, id=833, 642.90187pt x 922.19531pt>
+<full_regression.png, id=835, 642.90187pt x 922.19531pt>
 File: full_regression.png Graphic file (type png)
 <use full_regression.png>
-Package pdftex.def Info: full_regression.png  used on input line 4546.
+Package pdftex.def Info: full_regression.png  used on input line 4560.
 (pdftex.def)             Requested size: 453.44208pt x 650.42923pt.
  [30] [31 <./full_regression.png>]
-<cli_test_case_listing.png, id=848, 800.9925pt x 416.55624pt>
+<cli_test_case_listing.png, id=850, 800.9925pt x 416.55624pt>
 File: cli_test_case_listing.png Graphic file (type png)
 <use cli_test_case_listing.png>
-Package pdftex.def Info: cli_test_case_listing.png  used on input line 4561.
+Package pdftex.def Info: cli_test_case_listing.png  used on input line 4575.
 (pdftex.def)             Requested size: 469.75816pt x 244.3105pt.
 
-Underfull \hbox (badness 5288) in paragraph at lines 4563--4566
+Underfull \hbox (badness 5288) in paragraph at lines 4577--4580
 []\T1/qtm/m/n/10 Run-ning a se-lected test is done us-ing the []\T1/txtt/m/n/10
  tc <library>:<testbench.architecture.test case> \T1/qtm/m/n/10 or
  []
 
-<cli_test_case_running.png, id=849, 908.39375pt x 506.89375pt>
+<cli_test_case_running.png, id=851, 908.39375pt x 506.89375pt>
 File: cli_test_case_running.png Graphic file (type png)
 <use cli_test_case_running.png>
-Package pdftex.def Info: cli_test_case_running.png  used on input line 4652.
+Package pdftex.def Info: cli_test_case_running.png  used on input line 4666.
 (pdftex.def)             Requested size: 469.76161pt x 262.13991pt.
 [32 <./cli_test_case_listing.png>] [33
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.75.1}) has been already used, duplicate ignored
+.76.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.4705 \end{sphinxVerbatim}
+l.4719 \end{sphinxVerbatim}
                             <./cli_test_case_running.png>]
-<testgroup_listing.png, id=872, 484.81125pt x 305.64188pt>
+<testgroup_listing.png, id=874, 484.81125pt x 305.64188pt>
 File: testgroup_listing.png Graphic file (type png)
 <use testgroup_listing.png>
-Package pdftex.def Info: testgroup_listing.png  used on input line 4786.
+Package pdftex.def Info: testgroup_listing.png  used on input line 4800.
 (pdftex.def)             Requested size: 469.77809pt x 296.19708pt.
  [34
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.75.2}) has been already used, duplicate ignored
+.76.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.4789 \subsubsection{Running test groups}
+l.4803 \subsubsection{Running test groups}
                                           
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.75.3}) has been already used, duplicate ignored
+.76.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.4789 \subsubsection{Running test groups}
+l.4803 \subsubsection{Running test groups}
                                           
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.75.4}) has been already used, duplicate ignored
+.76.4}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.4789 \subsubsection{Running test groups}
+l.4803 \subsubsection{Running test groups}
                                            <./testgroup_listing.png>]
-<testgroup_running.png, id=881, 642.14906pt x 572.1375pt>
+<testgroup_running.png, id=883, 642.14906pt x 572.1375pt>
 File: testgroup_running.png Graphic file (type png)
 <use testgroup_running.png>
-Package pdftex.def Info: testgroup_running.png  used on input line 4812.
+Package pdftex.def Info: testgroup_running.png  used on input line 4826.
 (pdftex.def)             Requested size: 469.76436pt x 418.55609pt.
  [35 <./testgroup_running.png>]
 File: testgroup_running.png Graphic file (type png)
 <use testgroup_running.png>
-Package pdftex.def Info: testgroup_running.png  used on input line 4852.
+Package pdftex.def Info: testgroup_running.png  used on input line 4866.
 (pdftex.def)             Requested size: 469.76436pt x 418.55609pt.
  [36]
-<testgroup_threading_1.png, id=893, 643.6547pt x 572.89032pt>
+<testgroup_threading_1.png, id=895, 643.6547pt x 572.89032pt>
 File: testgroup_threading_1.png Graphic file (type png)
 <use testgroup_threading_1.png>
-Package pdftex.def Info: testgroup_threading_1.png  used on input line 4864.
+Package pdftex.def Info: testgroup_threading_1.png  used on input line 4878.
 (pdftex.def)             Requested size: 469.76581pt x 418.12778pt.
-<testgroup_threading_10.png, id=894, 639.89063pt x 574.39594pt>
+<testgroup_threading_10.png, id=896, 639.89063pt x 574.39594pt>
 File: testgroup_threading_10.png Graphic file (type png)
 <use testgroup_threading_10.png>
-Package pdftex.def Info: testgroup_threading_10.png  used on input line 4876.
+Package pdftex.def Info: testgroup_threading_10.png  used on input line 4890.
 (pdftex.def)             Requested size: 469.7623pt x 421.6895pt.
  [37 <./testgroup_threading_1.png>]
-<regression_run_1.png, id=902, 640.64343pt x 921.4425pt>
+<regression_run_1.png, id=904, 640.64343pt x 921.4425pt>
 File: regression_run_1.png Graphic file (type png)
 <use regression_run_1.png>
-Package pdftex.def Info: regression_run_1.png  used on input line 4888.
+Package pdftex.def Info: regression_run_1.png  used on input line 4902.
 (pdftex.def)             Requested size: 452.21088pt x 650.41849pt.
  [38 <./testgroup_threading_10.png>]
 Overfull \vbox (21.6568pt too high) has occurred while \output is active []
 
 
 [39 <./regression_run_1.png>]
-<regression_run_2.png, id=917, 491.58656pt x 255.20343pt>
+<regression_run_2.png, id=919, 491.58656pt x 255.20343pt>
 File: regression_run_2.png Graphic file (type png)
 <use regression_run_2.png>
-Package pdftex.def Info: regression_run_2.png  used on input line 4897.
+Package pdftex.def Info: regression_run_2.png  used on input line 4911.
 (pdftex.def)             Requested size: 469.77245pt x 243.89438pt.
-<failing_testcase.png, id=918, 807.015pt x 909.3975pt>
+<failing_testcase.png, id=920, 807.015pt x 909.3975pt>
 File: failing_testcase.png Graphic file (type png)
 <use failing_testcase.png>
-Package pdftex.def Info: failing_testcase.png  used on input line 4905.
+Package pdftex.def Info: failing_testcase.png  used on input line 4919.
 (pdftex.def)             Requested size: 469.75606pt x 529.36586pt.
  [40 <./regression_run_2.png>] [41 <./failing_testcase.png>] [42
 
 ]
 Chapter 6.
-<gui_menu.png, id=933, 248.42813pt x 234.8775pt>
+<gui_menu.png, id=935, 248.42813pt x 234.8775pt>
 File: gui_menu.png Graphic file (type png)
 <use gui_menu.png>
-Package pdftex.def Info: gui_menu.png  used on input line 4928.
+Package pdftex.def Info: gui_menu.png  used on input line 4942.
 (pdftex.def)             Requested size: 414.04419pt x 391.4914pt.
 [43] [44 <./gui_menu.png>]
 Chapter 7.
 [45
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 5022--5025
+Underfull \hbox (badness 10000) in paragraph at lines 5036--5039
 []\T1/qtm/m/n/10 Note that the \T1/txtt/m/n/10 GC_TESTCASE \T1/qtm/m/n/10 gener
 ic or \T1/txtt/m/n/10 TESTCASE \T1/qtm/m/n/10 pa-ram-e-ter name can be changed 
 us-ing the
  []
 
 [46]
-Underfull \vbox (badness 10000) detected at line 5140
+Underfull \vbox (badness 10000) detected at line 5154
  []
 
 [47
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.86.74}) has been already used, duplicate ignored
+.87.74}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5140 \end{sphinxVerbatim}
+l.5154 \end{sphinxVerbatim}
                            ] [48]
 Chapter 8.
 [49
 
 ] [50
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.90.28}) has been already used, duplicate ignored
+.91.28}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5247 \subsection{Advanced example}
+l.5261 \subsection{Advanced example}
                                     
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.90.31}) has been already used, duplicate ignored
+.91.31}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5247 \subsection{Advanced example}
+l.5261 \subsection{Advanced example}
                                     ]
-Underfull \vbox (badness 10000) detected at line 5302
+Underfull \vbox (badness 10000) detected at line 5316
  []
 
 [51
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.91.24}) has been already used, duplicate ignored
+.92.24}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5302 \end{sphinxVerbatim}
+l.5316 \end{sphinxVerbatim}
                            
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.91.25}) has been already used, duplicate ignored
+.92.25}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5302 \end{sphinxVerbatim}
+l.5316 \end{sphinxVerbatim}
                            
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.91.43}) has been already used, duplicate ignored
+.92.43}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5302 \end{sphinxVerbatim}
+l.5316 \end{sphinxVerbatim}
                            ]
 LaTeX Font Info:    Font shape `TS1/txtt/m/it' in size <10> not available
-(Font)              Font shape `TS1/txtt/m/sl' tried instead on input line 5320
+(Font)              Font shape `TS1/txtt/m/sl' tried instead on input line 5334
 .
  [52{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}] [53] [54
 
 ]
 Chapter 9.
-<jenkins_ci.png, id=1294, 947.54pt x 403.5075pt>
+<jenkins_ci.png, id=1296, 947.54pt x 403.5075pt>
 File: jenkins_ci.png Graphic file (type png)
 <use jenkins_ci.png>
-Package pdftex.def Info: jenkins_ci.png  used on input line 5404.
+Package pdftex.def Info: jenkins_ci.png  used on input line 5418.
 (pdftex.def)             Requested size: 469.74944pt x 200.05391pt.
 [55 <./jenkins_ci.png>] [56
 
 ]
 Chapter 10.
 [57]
-Underfull \vbox (badness 10000) detected at line 5649
+Underfull \vbox (badness 10000) detected at line 5663
  []
 
 
-Underfull \vbox (badness 10000) detected at line 5649
+Underfull \vbox (badness 10000) detected at line 5663
  []
 
 [58]
-Underfull \vbox (badness 10000) detected at line 5649
+Underfull \vbox (badness 10000) detected at line 5663
  []
 
 
-Underfull \vbox (badness 10000) detected at line 5649
+Underfull \vbox (badness 10000) detected at line 5663
  []
 
 [59]
-Underfull \vbox (badness 10000) detected at line 5649
+Underfull \vbox (badness 10000) detected at line 5663
  []
 
 
-Underfull \vbox (badness 10000) detected at line 5649
+Underfull \vbox (badness 10000) detected at line 5663
  []
 
 [60] [61
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.95.5}) has been already used, duplicate ignored
+.96.5}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5676 \chapter
+l.5690 \chapter
                {Tips}
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.95.6}) has been already used, duplicate ignored
+.96.6}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5676 \chapter
+l.5690 \chapter
                {Tips}
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.95.7}) has been already used, duplicate ignored
+.96.7}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5676 \chapter
+l.5690 \chapter
                {Tips}
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.95.8}) has been already used, duplicate ignored
+.96.8}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5676 \chapter
+l.5690 \chapter
                {Tips}
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.95.9}) has been already used, duplicate ignored
+.96.9}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5676 \chapter
+l.5690 \chapter
                {Tips}
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.95.10}) has been already used, duplicate ignored
+.96.10}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5676 \chapter
+l.5690 \chapter
                {Tips}
 pdfTeX warning (ext4): destination with the same identifier (name{FancyVerbLine
-.95.11}) has been already used, duplicate ignored
+.96.11}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.5676 \chapter
+l.5690 \chapter
                {Tips}] [62
 
 ]
 Chapter 11.
 [63]
-Underfull \vbox (badness 10000) detected at line 5793
+Underfull \vbox (badness 10000) detected at line 5807
  []
 
 
-Underfull \vbox (badness 10000) detected at line 5793
+Underfull \vbox (badness 10000) detected at line 5807
  []
 
 [64]
-<hdlregression_scaled.png, id=1609, 314.67563pt x 174.6525pt>
+<hdlregression_scaled.png, id=1611, 314.67563pt x 174.6525pt>
 File: hdlregression_scaled.png Graphic file (type png)
 <use hdlregression_scaled.png>
-Package pdftex.def Info: hdlregression_scaled.png  used on input line 5795.
+Package pdftex.def Info: hdlregression_scaled.png  used on input line 5809.
 (pdftex.def)             Requested size: 414.04419pt x 229.81712pt.
  (./hdlregression.ind) [65 <./hdlregression_scaled.png>]
 (./hdlregression.aux)
@@ -1349,8 +1349,8 @@ Package rerunfilecheck Info: File `hdlregression.out' has not changed.
 (rerunfilecheck)             Checksum: 78655D688DADAADF197695CC18FCC507;12777.
  ) 
 Here is how much of TeX's memory you used:
- 23024 strings out of 466968
- 425762 string characters out of 5403481
+ 23026 strings out of 466968
+ 425798 string characters out of 5403481
  987555 words of memory out of 5000000
  51062 multiletter control sequences out of 15000+600000
  689530 words of font info for 91 fonts, out of 8000000 for 9000
@@ -1371,10 +1371,10 @@ ocal/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/local/t
 exlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/local/texlive
 /2026/texmf-dist/fonts/type1/public/txfonts/tcxtt.pfb></usr/local/texlive/2026/
 texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on hdlregression.pdf (69 pages, 4210994 bytes).
+Output written on hdlregression.pdf (69 pages, 4211486 bytes).
 PDF statistics:
- 1891 PDF objects out of 2073 (max. 8388607)
- 1743 compressed objects within 18 object streams
- 1002 named destinations out of 1200 (max. 500000)
+ 1894 PDF objects out of 2073 (max. 8388607)
+ 1746 compressed objects within 18 object streams
+ 1004 named destinations out of 1200 (max. 500000)
  763 words of extra memory for PDF output out of 10000 (max. 10000000)
 

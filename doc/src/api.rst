@@ -136,6 +136,19 @@ can be called several times in the regressions script, addressing the same or a 
 
   hr.add_files("../src/*.vhd", code_coverage=True)
 
+For VHDL files, ``hdl_version`` selects the language revision, for example
+``"1993"``, ``"2008"`` or ``"2019"``. Availability depends on the simulator
+and its version. For Verilog files, ModelSim/Questa supports ``"2001"`` and
+``"2005"``: the former enables ``-vlog01compat``, while the latter uses the
+compiler's default Verilog mode. If no version is specified, the existing
+simulator defaults are retained. Explicit Verilog version selection is not
+supported for other simulators.
+
+.. code-block:: python
+
+  hr.add_files("../src/testbench.vhd", hdl_version="2019")
+  hr.add_files("../src/design.v", hdl_version="2005")  # ModelSim/Questa
+
 
 **Example 2: with library name**
 

@@ -43,13 +43,15 @@ class GHDLRunner(SimRunner):
         return simulator.upper() == cls.SIMULATOR_NAME
 
     def _convert_hdl_version(self, hdl_version):
-        if hdl_version == "2008":
+        if hdl_version in ("2019", "19"):
+            return "19"
+        elif hdl_version in ("2008", "08"):
             return "08"
-        elif hdl_version == "2002":
+        elif hdl_version in ("2002", "02"):
             return "02"
-        elif hdl_version == "1993":
+        elif hdl_version in ("1993", "93"):
             return "93"
-        elif hdl_version == "1987":
+        elif hdl_version in ("1987", "87"):
             return "87"
         else:
             return "08"
