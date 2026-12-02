@@ -65,8 +65,8 @@
 
 
 \title{hdlregression}
-\date{Nov 30, 2026}
-\release{1.8.0}
+\date{Dec 02, 2026}
+\release{1.8.1}
 \author{UVVM}
 \newcommand{\sphinxlogo}{\vbox{}}
 \renewcommand{\releasename}{Release}
@@ -2038,6 +2038,13 @@ and not where the regression script is called from.
 Selects the generics to be used when running a test case.
 A test run is created when generics are added to a test case, thus calling {\hyperref[\detokenize{api:add-generics}]{\sphinxcrossref{add\_generics()}}} two times will create
 two test runs.
+
+\sphinxAtStartPar
+For Verilog testbenches, the same method sets module parameters. Each call
+keeps all name/value pairs together in one configuration. If \sphinxcode{\sphinxupquote{GC\_TESTCASE}}
+is supplied, only that sequencer testcase is selected for the configuration;
+otherwise it is run for every detected sequencer testcase, or once when the
+testbench has no sequencer. Parameter names are case\sphinxhyphen{}sensitive in Verilog.
 
 \begin{sphinxVerbatim}[commandchars=\\\{\}]
 \PYG{n}{add\PYGZus{}generics}\PYG{p}{(}\PYG{o}{\PYGZlt{}}\PYG{n}{entity}\PYG{o}{\PYGZgt{}}\PYG{p}{,} \PYG{o}{\PYGZlt{}}\PYG{n}{architecture}\PYG{o}{\PYGZgt{}}\PYG{p}{,} \PYG{o}{\PYGZlt{}}\PYG{n}{generics}\PYG{o}{\PYGZgt{}}\PYG{p}{)}
@@ -5472,6 +5479,13 @@ The test folder will include one or more test case folders and \sphinxhyphen{} i
 Inside thet \sphinxtitleref{/test} folder there can be several sub\sphinxhyphen{}folders and files. Each testbench entity will have a folder of its own
 which again has sub\sphinxhyphen{}folders for used architecture and generics. These \sphinxtitleref{test run} folders have unique names that are
 hash generated, thus identifying a specific test run can be done by inspecting the test mapping file, \sphinxtitleref{test\_mapping.csv}.
+
+\sphinxAtStartPar
+Verilog test runs use separate \sphinxcode{\sphinxupquote{\textless{}testbench\textgreater{}/test\_\textless{}test\_id\textgreater{}}} folders, so
+different parameter configurations do not overwrite each other’s output.
+The parameters passed to each run are listed in \sphinxcode{\sphinxupquote{test\_mapping.csv}}.
+This lists explicit overrides, not parameter default values. A run configured
+with only \sphinxcode{\sphinxupquote{GC\_TESTCASE}} therefore has no other parameters listed.
 \sphinxSetupCaptionForVerbatim{HDLRegression output folder example}
 \def\sphinxLiteralBlockLabel{\label{\detokenize{output:id1}}}
 \begin{sphinxVerbatim}[commandchars=\\\{\},numbers=left,firstnumber=1,stepnumber=1]

@@ -32,6 +32,12 @@ Inside thet `/test` folder there can be several sub-folders and files. Each test
 which again has sub-folders for used architecture and generics. These `test run` folders have unique names that are
 hash generated, thus identifying a specific test run can be done by inspecting the test mapping file, `test_mapping.csv`.
 
+Verilog test runs use separate ``<testbench>/test_<test_id>`` folders, so
+different parameter configurations do not overwrite each other's output.
+The parameters passed to each run are listed in ``test_mapping.csv``.
+This lists explicit overrides, not parameter default values. A run configured
+with only ``GC_TESTCASE`` therefore has no other parameters listed.
+
 
 .. literalinclude:: tree_output.txt
   :caption: HDLRegression output folder example

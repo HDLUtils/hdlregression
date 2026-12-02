@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generated output &mdash; hdlregression 1.8.0 documentation</title>
+  <title>Generated output &mdash; hdlregression 1.8.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=b51e6972"></script>
+      <script src="_static/documentation_options.js?v=1166ed6b"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -114,6 +114,11 @@ The test folder will include one or more test case folders and - if selected - a
 <p>Inside thet <cite>/test</cite> folder there can be several sub-folders and files. Each testbench entity will have a folder of its own
 which again has sub-folders for used architecture and generics. These <cite>test run</cite> folders have unique names that are
 hash generated, thus identifying a specific test run can be done by inspecting the test mapping file, <cite>test_mapping.csv</cite>.</p>
+<p>Verilog test runs use separate <code class="docutils literal notranslate"><span class="pre">&lt;testbench&gt;/test_&lt;test_id&gt;</span></code> folders, so
+different parameter configurations do not overwrite each other’s output.
+The parameters passed to each run are listed in <code class="docutils literal notranslate"><span class="pre">test_mapping.csv</span></code>.
+This lists explicit overrides, not parameter default values. A run configured
+with only <code class="docutils literal notranslate"><span class="pre">GC_TESTCASE</span></code> therefore has no other parameters listed.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">HDLRegression output folder example</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="go">hdlregression</span>

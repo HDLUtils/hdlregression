@@ -229,7 +229,8 @@ class HdlRegressionTest:
             test_folder = tb_arch_name + "_" + str(self.get_id_number())
             self.test_output_folder_name = os.path.join(test_base_path, test_folder)
         else:
-            self.test_output_folder_name = test_base_path
+            test_folder = "test_" + str(self.get_id_number())
+            self.test_output_folder_name = os.path.join(test_base_path, test_folder)
 
     def set_id_number(self, number):
         self.id_number = number
@@ -436,7 +437,7 @@ class VerilogTest(HdlRegressionTest):
             for idx, gc_item in enumerate(generic_list):
 
                 if idx % 2 == 0:
-                    generic_name = gc_item.upper()
+                    generic_name = gc_item
                 else:
                     generic_value = str(gc_item)
 

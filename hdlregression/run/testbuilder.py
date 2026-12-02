@@ -207,29 +207,25 @@ class TestBuilder:
             # ------------------------------------
             if is_verilog_testbench(tb) is True:
                 api_selected_gc_list = [
-                    [generic, value] for _, (generic, value) in api_selected_gc_list
+                    generics for _, generics in api_selected_gc_list
                 ]
 
-                tc_gc_selected = user_has_selected_sequencer_testcase(
-                    api_selected_gc_list
-                )
+                for gc in api_selected_gc_list or [[]]:
+                    selected_tc = None
+                    parameters = []
+                    for index in range(0, len(gc), 2):
+                        if self._str_match(gc[index], sequencer_testcase_string):
+                            selected_tc = gc[index + 1]
+                        else:
+                            parameters.extend(gc[index:index + 2])
 
-                # Scripted generics tests
-                if api_selected_gc_list:
-                    # Create tests with all sequencer built-in testcases?
-                    if tc_gc_selected is False and tb.get_has_testcase():
-                        for tc in tb.get_testcase():
-                            for gc in api_selected_gc_list:
-                                test = self._get_test_object(tb=tb)
-                                test.set_gc(gc)
-                                test.set_tc(tc)
-                                self.tests_to_run_container.add(test)
-
-                # No scripted generics tests
-                else:
-                    # Tests from detected sequencer testcases
-                    for tc in tb.get_testcase():
+                    testcases = (
+                        [selected_tc] if selected_tc is not None
+                        else tb.get_testcase() or [None]
+                    )
+                    for tc in testcases:
                         test = self._get_test_object(tb=tb)
+                        test.set_gc(parameters)
                         test.set_tc(tc)
                         self.tests_to_run_container.add(test)
 

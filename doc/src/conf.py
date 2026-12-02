@@ -72,7 +72,7 @@ html_theme_options = {
     'navigation_depth': '3',
     'style_nav_header_background': '#F5F5F5',
     'logo_only': 'True',
-    'display_version': False,
+#    'display_version': False,
 }
 
 # Add any paths that contain custom static files (such as style sheets) here,

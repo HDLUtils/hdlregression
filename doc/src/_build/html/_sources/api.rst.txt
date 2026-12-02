@@ -494,6 +494,12 @@ Selects the generics to be used when running a test case.
 A test run is created when generics are added to a test case, thus calling `add_generics()`_ two times will create
 two test runs. 
 
+For Verilog testbenches, the same method sets module parameters. Each call
+keeps all name/value pairs together in one configuration. If ``GC_TESTCASE``
+is supplied, only that sequencer testcase is selected for the configuration;
+otherwise it is run for every detected sequencer testcase, or once when the
+testbench has no sequencer. Parameter names are case-sensitive in Verilog.
+
 .. code-block:: python
 
   add_generics(<entity>, <architecture>, <generics>)

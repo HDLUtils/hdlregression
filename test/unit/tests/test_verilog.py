@@ -410,3 +410,159 @@ def test_verilog_version_simulation(tmp_path, monkeypatch, version):
     assert len(passed) == 1
     assert not failed
     assert not not_run
+
+
+def create_verilog_parameter_suite(tmp_path, monkeypatch, sequencer=True):
+    testbench = tmp_path / "parameter_suite.v"
+    testbench.write_text(
+        "// HDLRegression:tb\n"
+        "module parameter_suite #(\n"
+        '    parameter GC_TESTCASE = "DEFAULT",\n'
+        "    parameter GC_DATA_WIDTH = 1,\n"
+        "    parameter GC_FFT_LENGTH = 2\n"
+        ");\n"
+        "    initial begin\n"
+        + (
+            '        if (GC_TESTCASE == "TC_RANDOM_PADDING") begin end\n'
+            '        else if (GC_TESTCASE == "TC_ILLEGAL_SIZE") begin end\n'
+            if sequencer else ""
+        )
+        + '        $display("PASS WIDTH=%0d LENGTH=%0d", GC_DATA_WIDTH, GC_FFT_LENGTH);\n'
+        "    end\n"
+        "endmodule\n"
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", [sys.argv[0]])
+    hr = HDLRegression(simulator="modelsim")
+    hr.settings.set_sim_path(str(tmp_path))
+    hr.settings.set_script_path(str(tmp_path))
+    hr.add_files(str(testbench), "verilog_lib")
+    return hr
+
+
+@pytest.mark.parametrize(
+    "selection", ["explicit", "automatic", "mixed", "no_sequencer", "defaults"]
+)
+def test_verilog_parameter_combinations(tmp_path, monkeypatch, selection):
+    monkeypatch.setattr(
+        SimulatorDetector, "_validate_simulator_installed", lambda self, name: None
+    )
+    hr = create_verilog_parameter_suite(
+        tmp_path, monkeypatch, sequencer=selection in ("explicit", "automatic", "mixed")
+    )
+    combinations = [(8, 8), (32, 64), (320, 120)]
+    expected = []
+    if selection == "defaults":
+        expected = [""]
+    else:
+        for width, length in combinations:
+            parameters = ["GC_DATA_WIDTH", width, "GC_FFT_LENGTH", length]
+            if selection == "explicit":
+                parameters = ["GC_TESTCASE", "TC_RANDOM_PADDING"] + parameters
+            hr.add_generics(entity="parameter_suite", generics=parameters)
+        if selection == "explicit":
+            hr.add_generics(
+                entity="parameter_suite", generics=["GC_TESTCASE", "TC_ILLEGAL_SIZE"]
+            )
+            expected = [
+                f"-gGC_TESTCASE=TC_RANDOM_PADDING -gGC_DATA_WIDTH={width} -gGC_FFT_LENGTH={length}"
+                for width, length in combinations
+            ] + ["-gGC_TESTCASE=TC_ILLEGAL_SIZE"]
+        elif selection in ("automatic", "mixed"):
+            expected = [
+                f"-gGC_TESTCASE={testcase} -gGC_DATA_WIDTH={width} -gGC_FFT_LENGTH={length}"
+                for testcase in ("TC_RANDOM_PADDING", "TC_ILLEGAL_SIZE")
+                for width, length in combinations
+            ]
+            if selection == "mixed":
+                hr.add_generics(
+                    entity="parameter_suite", generics=["GC_TESTCASE", "TC_ILLEGAL_SIZE"]
+                )
+                expected.append("-gGC_TESTCASE=TC_ILLEGAL_SIZE")
+        else:
+            expected = [
+                f"-gGC_DATA_WIDTH={width} -gGC_FFT_LENGTH={length}"
+                for width, length in combinations
+            ]
+
+    hr._prepare_libraries()
+    hr._setup_simulation_runner()
+    builder = hr.runner.testbuilder
+    builder.build_tb_module_list()
+    builder.build_list_of_tests_to_run([])
+    tests = builder.get_list_of_tests_to_run()
+
+    assert sorted(test.get_gc_str() for test in tests) == sorted(expected)
+    paths = [test.get_test_path() for test in tests]
+    assert len(set(paths)) == len(tests), "Each parameter combination needs its own output"
+    ini = tmp_path / "modelsim.ini"
+    ini.touch()
+    monkeypatch.setattr(hr.runner, "_get_modelsim_ini_path", lambda: str(ini))
+    for test in tests:
+        arguments = test.get_gc_str()
+        test.set_folder_to_name_mapping("verilog_lib.parameter_suite")
+        mapping = test.get_folder_to_name_mapping()
+        terminal = hr.runner._create_terminal_test_info_output_string(
+            test, "verilog_lib.parameter_suite"
+        )
+        Path(test.get_test_path()).mkdir(parents=True, exist_ok=True)
+        hr.runner._write_run_do_file(test, test.get_gc_str(), "verilog_lib.parameter_suite")
+        run_do = (Path(test.get_test_path()) / "run.do").read_text()
+        for argument in arguments.split():
+            assert argument in run_do
+            assert argument[2:] in mapping
+            if not argument.startswith("-gGC_TESTCASE="):
+                assert argument[2:] in terminal
+    hr.runner._write_test_mapping(tests)
+    mapping_file = Path(hr.settings.get_test_path()) / "test_mapping.csv"
+    assert mapping_file.read_text() == "".join(
+        test.get_folder_to_name_mapping() for test in tests
+    )
+
+
+@pytest.mark.modelsim
+@pytest.mark.skipif(shutil.which("vsim") is None, reason="Modelsim not installed")
+def test_verilog_multiple_parameter_runs(tmp_path, monkeypatch):
+    hr = create_verilog_parameter_suite(tmp_path, monkeypatch)
+    for width, length in [(8, 8), (32, 64), (320, 120)]:
+        hr.add_generics(
+            entity="parameter_suite",
+            generics=[
+                "GC_TESTCASE", "TC_RANDOM_PADDING",
+                "GC_DATA_WIDTH", width, "GC_FFT_LENGTH", length,
+            ],
+        )
+    hr.set_result_check_string("PASS WIDTH=")
+
+    assert hr.start(threading=2) == 0
+    passed, failed, not_run = hr.get_results()
+    assert len(passed) == 3
+    assert not failed
+    assert not not_run
+    outputs = [test.get_output() for test in hr.runner.get_test_list()]
+    for width, length in [(8, 8), (32, 64), (320, 120)]:
+        assert sum(f"PASS WIDTH={width} LENGTH={length}" in output for output in outputs) == 1
+
+
+def test_verilog_parameter_name_case(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        SimulatorDetector, "_validate_simulator_installed", lambda self, name: None
+    )
+    hr = create_verilog_parameter_suite(tmp_path, monkeypatch, sequencer=False)
+    testbench = tmp_path / "parameter_suite.v"
+    testbench.write_text(
+        testbench.read_text()
+        .replace("GC_DATA_WIDTH", "dataWidth")
+        .replace("GC_FFT_LENGTH", "fftLength")
+    )
+    hr.add_generics(
+        entity="parameter_suite", generics=["dataWidth", 32, "fftLength", 64]
+    )
+    hr._prepare_libraries()
+    builder = RegressionTestBuilder(hr)
+    builder.build_tb_module_list()
+    builder.build_list_of_tests_to_run([])
+    tests = builder.get_list_of_tests_to_run()
+
+    assert len(tests) == 1
+    assert tests[0].get_gc_str() == "-gdataWidth=32 -gfftLength=64"
