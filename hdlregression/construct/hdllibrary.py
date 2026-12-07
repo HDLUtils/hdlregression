@@ -244,40 +244,65 @@ class HDLLibrary(Library):
                 )
             self.temp_hdlfile_container.add(hdlfile_obj)
 
+    @staticmethod
+    def _normalize_path(path) -> str:
+        return os.path.normcase(os.path.abspath(os.path.normpath(path)))
+
+    def _resolve_script_path(self, filename) -> str:
+        """
+        Resolve a filename the same way HDLFinder does, i.e. relative
+        to the regression script path.
+        """
+        script_path = (
+            self.project.settings.get_script_path()
+            if not self.project.settings.get_is_gui_mode()
+            else ""
+        )
+        filename = filename.replace("\\", os.sep).replace("/", os.sep)
+        return os.path.join(script_path, filename)
+
     def remove_file(self, filename) -> bool:
         """
-        Remove a file from the HDL containers by matching only the file's basename.
+        Remove a file that has been added with add_file() in this run.
 
-        This method extracts the basename from the given `filename` (i.e., strips
-        away any directory path) and removes all matching HDLFile objects from both
-        the main and temporary HDL file containers. If at least one file is removed,
-        an informational log message is recorded; otherwise, a warning is logged.
+        If `filename` has no directory part, every added file with that
+        basename is removed. If it includes a directory, only the file
+        with that exact path is removed (resolved like add_files()).
+
+        Only the files added in this run are touched. The cached file list
+        from the previous run is left alone: update_file_list() drops cached
+        files that were not added again, so a file that is removed and then
+        re-added keeps its compile state and is not recompiled needlessly.
 
         Args:
-            filename (str): The filename to remove (can include path, which will be ignored).
+            filename (str): The filename to remove, with or without path.
 
         Returns:
             bool: True if at least one matching file was removed, otherwise False.
         """
         file_found = False
 
-        filename_only = os.path.basename(filename)
+        match_path = os.path.dirname(filename) != ""
+        if match_path:
+            filename_with_path = self._normalize_path(self._resolve_script_path(filename))
+        filename_only = os.path.normcase(os.path.basename(filename))
 
-        for obj in self.hdlfile_container.get():
-            if os.path.basename(obj.get_filename()) == filename_only:
-                self.hdlfile_container.remove(obj)
+        for obj in list(self.temp_hdlfile_container.get()):
+            if match_path:
+                is_match = self._normalize_path(obj.get_filename_with_path()) == filename_with_path
+            else:
+                is_match = os.path.normcase(obj.get_filename()) == filename_only
 
-        for obj in self.temp_hdlfile_container.get():
-            if os.path.basename(obj.get_filename()) == filename_only:
-                self.temp_hdlfile_container.remove(obj)
+            if is_match:
+                self.temp_hdlfile_container.remove_object(obj)
                 file_found = True
 
         if file_found:
-            self.logger.info(f"Removed file: {filename_only}")
+            self.logger.info("Removed file: %s" % (filename))
         else:
-            self.logger.warning(f"Remove file not found: {filename_only}")
+            self.logger.warning("Remove file not found: %s" % (filename))
         return file_found
-    
+
 
     def get_hdlfile_obj(self, filename) -> "HDLFile":
         """
@@ -303,18 +328,26 @@ class HDLLibrary(Library):
         """
 
         def check_list(new_list, old_list) -> tuple:
-            new_names = [new_file.get_filename() for new_file in new_list.get()]
-            old_names = [old_file.get_filename() for old_file in old_list.get()]
+            # Compare by full path: files with the same name in
+            # different folders are different files.
+            new_names = [
+                self._normalize_path(new_file.get_filename_with_path())
+                for new_file in new_list.get()
+            ]
+            old_names = [
+                self._normalize_path(old_file.get_filename_with_path())
+                for old_file in old_list.get()
+            ]
 
             new_files = [
                 hdlfile
                 for hdlfile in new_list.get()
-                if hdlfile.get_filename() not in old_names
+                if self._normalize_path(hdlfile.get_filename_with_path()) not in old_names
             ]
             removed_files = [
                 hdlfile
                 for hdlfile in old_list.get()
-                if hdlfile.get_filename() not in new_names
+                if self._normalize_path(hdlfile.get_filename_with_path()) not in new_names
             ]
             return (new_files, removed_files)
 
@@ -331,9 +364,10 @@ class HDLLibrary(Library):
             for new_file in new_files:
                 self.hdlfile_container.add(new_file)
                 self.logger.debug("Added: %s" % (new_file.get_filename()))
-            # Remove removed files from container
+            # Remove removed files from container (by identity, as
+            # Container.remove() matches every file with the same name)
             for removed_file in removed_files:
-                self.hdlfile_container.remove(removed_file)
+                self.hdlfile_container.remove_object(removed_file)
                 self.logger.debug("Removed: %s" % (removed_file.get_filename()))
 
             # Updated library recompile when file number has changed.

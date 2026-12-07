@@ -137,3 +137,59 @@ def test_sequencer_generated_testcases(sim_env, tb_path):
         ), "check testcase from GC_TESTCASE (%s)" % (test)
 
     assert len(run_tests) == 3, "check number of generated tests"
+
+
+def test_library_order_keeps_added_order(sim_env, tb_path):
+    """
+    A library depending on the last added library should not move that
+    library ahead of the libraries it has no dependency to.
+    """
+    from hdlregression.hdlregression_pkg import organize_libraries_by_dependency
+
+    clear_output()
+    hr = HDLRegression(simulator=sim_env["simulator"])
+
+    filename = tb_path + "/passing_compile.vhd"
+    filename = get_file_path(filename)
+
+    hr.add_files(filename, "tb_lib")
+    hr.add_files(filename, "lib_1", parse_file=False)
+    hr.add_files(filename, "lib_2", parse_file=False)
+    hr.add_files(filename, "lib_3", parse_file=False)
+    hr.set_dependency("tb_lib", ["lib_3", "ieee"])
+
+    for lib in hr.library_container.get():
+        lib.set_need_compile(True)
+
+    organize_libraries_by_dependency(project=hr)
+
+    lib_names = [lib.get_name() for lib in hr.library_container.get()]
+    assert lib_names == ["lib_1", "lib_2", "lib_3", "tb_lib"], "check library order"
+
+
+def test_library_order_with_recursive_dependency(sim_env, tb_path):
+    """
+    Libraries with a recursive dependency are placed last, in the order
+    they were added, and no library is removed.
+    """
+    from hdlregression.hdlregression_pkg import organize_libraries_by_dependency
+
+    clear_output()
+    hr = HDLRegression(simulator=sim_env["simulator"])
+
+    filename = tb_path + "/passing_compile.vhd"
+    filename = get_file_path(filename)
+
+    hr.add_files(filename, "lib_1", parse_file=False)
+    hr.add_files(filename, "lib_2", parse_file=False)
+    hr.add_files(filename, "lib_3", parse_file=False)
+    hr.set_dependency("lib_1", ["lib_2"])
+    hr.set_dependency("lib_2", ["lib_1"])
+
+    for lib in hr.library_container.get():
+        lib.set_need_compile(True)
+
+    organize_libraries_by_dependency(project=hr)
+
+    lib_names = [lib.get_name() for lib in hr.library_container.get()]
+    assert lib_names == ["lib_3", "lib_1", "lib_2"], "check library order"

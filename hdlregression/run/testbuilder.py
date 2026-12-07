@@ -161,6 +161,20 @@ class TestBuilder:
     def _str_match(self, str1, str2) -> bool:
         return str1.upper() == str2.upper()
     
+    def _split_testcase_from_gc(self, gc, sequencer_testcase_string):
+        """
+        Split a flat generic list [name, value, name, value, ...] into the
+        sequencer testcase value (if present) and the remaining generics.
+        """
+        tc = None
+        other_gc = []
+        for name, value in zip(gc[::2], gc[1::2]):
+            if isinstance(name, str) and self._str_match(name, sequencer_testcase_string):
+                tc = str(value)
+            else:
+                other_gc += [name, value]
+        return tc, other_gc
+
     def _build_base_tests(self) -> None:
         """
         Build a list of all tests.
@@ -274,10 +288,15 @@ class TestBuilder:
                                 test = self._get_test_object(tb=tb)
                                 test.set_arch(arch)
 
-                                if self._str_match(gc[0], sequencer_testcase_string):
-                                    test.set_tc(gc[1])
-                                else:
-                                    test.set_gc(gc)
+                                # Split testcase identifier from the other
+                                # generics so that additional generics are kept.
+                                tc, other_gc = self._split_testcase_from_gc(
+                                    gc, sequencer_testcase_string
+                                )
+                                if tc is not None:
+                                    test.set_tc(tc)
+                                if other_gc:
+                                    test.set_gc(other_gc)
 
                                 self.tests_to_run_container.add(test)
 

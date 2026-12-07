@@ -357,6 +357,203 @@ def test_remove_file_with_path(sim_env, tb_path):
     assert "my_tb_arch_2.vhd" not in file_list, "Found in list: {}".format(file_list)
 
 
+def _make_project_without_simulator(tmp_path, monkeypatch):
+    from hdlregression.settings import SimulatorDetector
+
+    monkeypatch.setattr(
+        SimulatorDetector, "_validate_simulator_installed", lambda self, name: None
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", [sys.argv[0]])
+    hr = HDLRegression(simulator="ghdl")
+    hr.settings.set_script_path(str(tmp_path))
+    return hr
+
+
+def _write_relocation_sources(tmp_path):
+    """src/pkg_a.vhd and other/pkg_a.vhd (same name), plus user.vhd using pkg_a."""
+    package = "package pkg_a is\n  constant C_A : integer := 1;\nend package pkg_a;\n"
+    for folder in ("src", "other"):
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "pkg_a.vhd").write_text(package)
+    (tmp_path / "user.vhd").write_text(
+        "library work;\nuse work.pkg_a.all;\n"
+        "entity user is end entity user;\n"
+        "architecture rtl of user is begin end architecture rtl;\n"
+    )
+    # Push modification times into the past so a later compile time is newer.
+    old = 1000000000
+    for path in tmp_path.rglob("*.vhd"):
+        os.utime(path, (old, old))
+
+
+def _simulate_compile(library):
+    """What a successful compile in SimRunner leaves behind."""
+    for hdlfile in library.get_hdlfile_list():
+        hdlfile.update_compile_time()
+    library.set_need_compile(False)
+
+
+def _file_paths(library):
+    return sorted(
+        os.path.normcase(os.path.abspath(f.get_filename_with_path()))
+        for f in library.get_hdlfile_list()
+    )
+
+
+def test_remove_and_add_again_from_other_folder_does_not_recompile(tmp_path, monkeypatch):
+    """
+    remove_file() followed by add_files() of a same-named file from another
+    folder must not force a recompile when nothing has changed.
+    """
+    _write_relocation_sources(tmp_path)
+    hr = _make_project_without_simulator(tmp_path, monkeypatch)
+
+    def run_script():
+        hr.add_files(str(tmp_path / "src" / "*.vhd"), "reloc_lib")
+        hr.remove_file("pkg_a.vhd", "reloc_lib")
+        hr.add_files(str(tmp_path / "other" / "pkg_a.vhd"), "reloc_lib")
+        hr.add_files(str(tmp_path / "user.vhd"), "reloc_lib")
+        hr._prepare_libraries()
+        return hr._get_library_object("reloc_lib")
+
+    library = run_script()
+    expected = sorted(
+        os.path.normcase(os.path.abspath(str(p)))
+        for p in (tmp_path / "other" / "pkg_a.vhd", tmp_path / "user.vhd")
+    )
+    assert _file_paths(library) == expected
+    assert library.get_need_compile() is True, "first run compiles"
+    _simulate_compile(library)
+
+    library = run_script()
+    assert _file_paths(library) == expected
+    assert library.get_need_compile() is False, "unchanged rerun must not recompile library"
+    for hdlfile in library.get_hdlfile_list():
+        assert hdlfile.get_need_compile() is False, hdlfile.get_filename_with_path()
+
+
+def test_relocated_file_replaces_cached_file(tmp_path, monkeypatch):
+    """
+    Moving a file to another folder (same name) replaces the cached file
+    and triggers a library recompile.
+    """
+    _write_relocation_sources(tmp_path)
+    hr = _make_project_without_simulator(tmp_path, monkeypatch)
+
+    hr.add_files(str(tmp_path / "src" / "pkg_a.vhd"), "reloc_lib")
+    hr._prepare_libraries()
+    library = hr._get_library_object("reloc_lib")
+    _simulate_compile(library)
+
+    hr.add_files(str(tmp_path / "other" / "pkg_a.vhd"), "reloc_lib")
+    hr._prepare_libraries()
+
+    assert _file_paths(library) == [
+        os.path.normcase(os.path.abspath(str(tmp_path / "other" / "pkg_a.vhd")))
+    ]
+    assert library.get_need_compile() is True
+
+
+def test_remove_file_with_path_keeps_same_named_file(tmp_path, monkeypatch):
+    """
+    remove_file() with a path removes only that file, not other files
+    with the same name in other folders.
+    """
+    _write_relocation_sources(tmp_path)
+    hr = _make_project_without_simulator(tmp_path, monkeypatch)
+
+    hr.add_files(str(tmp_path / "src" / "pkg_a.vhd"), "reloc_lib")
+    hr.add_files(str(tmp_path / "other" / "pkg_a.vhd"), "reloc_lib")
+    assert hr._get_library_object("reloc_lib").remove_file(
+        str(tmp_path / "src" / "pkg_a.vhd")
+    )
+    hr._prepare_libraries()
+
+    assert _file_paths(hr._get_library_object("reloc_lib")) == [
+        os.path.normcase(os.path.abspath(str(tmp_path / "other" / "pkg_a.vhd")))
+    ]
+
+
+def test_remove_file_saved_cache_is_correct_on_next_run(tmp_path, monkeypatch):
+    """
+    The cache saved to disk after a run with remove_file() holds only the
+    files that were used, and a new run loading that cache does not
+    recompile anything when nothing has changed.
+    """
+    _write_relocation_sources(tmp_path)
+    expected = sorted(
+        os.path.normcase(os.path.abspath(str(p)))
+        for p in (tmp_path / "other" / "pkg_a.vhd", tmp_path / "user.vhd")
+    )
+
+    def run_script(hr):
+        hr.add_files(str(tmp_path / "src" / "*.vhd"), "reloc_lib")
+        hr.remove_file("pkg_a.vhd", "reloc_lib")
+        hr.add_files(str(tmp_path / "other" / "pkg_a.vhd"), "reloc_lib")
+        hr.add_files(str(tmp_path / "user.vhd"), "reloc_lib")
+        hr._prepare_libraries()
+        return hr._get_library_object("reloc_lib")
+
+    # First run: compile and save the cache to disk.
+    hr = _make_project_without_simulator(tmp_path, monkeypatch)
+    library = run_script(hr)
+    _simulate_compile(library)
+    hr._setup_simulation_runner()
+    hr._save_project_to_disk()
+
+    # Second run: a new HDLRegression object loads the cache from disk.
+    hr = _make_project_without_simulator(tmp_path, monkeypatch)
+    cached_library = hr.library_container.get("reloc_lib")
+    assert _file_paths(cached_library) == expected, "cache must not hold the removed file"
+    for hdlfile in cached_library.get_hdlfile_list():
+        assert hdlfile.get_need_compile() is False, hdlfile.get_filename_with_path()
+
+    library = run_script(hr)
+    assert _file_paths(library) == expected
+    assert library.get_need_compile() is False, "unchanged rerun must not recompile library"
+    for hdlfile in library.get_hdlfile_list():
+        assert hdlfile.get_need_compile() is False, hdlfile.get_filename_with_path()
+
+
+def test_remove_file_keeps_files_with_same_stem(tmp_path, monkeypatch):
+    """
+    Removing a.vhd does not remove a.vhdl or a.v, neither from the files
+    added in this run nor from the cached file list.
+    """
+    (tmp_path / "a.vhd").write_text("entity a_vhd is end entity a_vhd;\n")
+    (tmp_path / "a.vhdl").write_text("entity a_vhdl is end entity a_vhdl;\n")
+    (tmp_path / "a.v").write_text("module a_v;\nendmodule\n")
+    hr = _make_project_without_simulator(tmp_path, monkeypatch)
+    expected = sorted(
+        os.path.normcase(os.path.abspath(str(tmp_path / name)))
+        for name in ("a.vhdl", "a.v")
+    )
+
+    # Removed from the files added in this run.
+    hr.add_files(str(tmp_path / "a.vhd"), "stem_lib")
+    hr.add_files(str(tmp_path / "a.vhdl"), "stem_lib")
+    hr.add_files(str(tmp_path / "a.v"), "stem_lib")
+    hr.remove_file("a.vhd", "stem_lib")
+    hr._prepare_libraries()
+    library = hr._get_library_object("stem_lib")
+    assert _file_paths(library) == expected
+
+    # Dropped from the cached file list on a later run.
+    hr.add_files(str(tmp_path / "a.vhd"), "stem_lib")
+    hr.add_files(str(tmp_path / "a.vhdl"), "stem_lib")
+    hr.add_files(str(tmp_path / "a.v"), "stem_lib")
+    hr._prepare_libraries()
+    _simulate_compile(library)
+
+    hr.add_files(str(tmp_path / "a.vhd"), "stem_lib")
+    hr.add_files(str(tmp_path / "a.vhdl"), "stem_lib")
+    hr.add_files(str(tmp_path / "a.v"), "stem_lib")
+    hr.remove_file("a.vhd", "stem_lib")
+    hr._prepare_libraries()
+    assert _file_paths(library) == expected
+
+
 @pytest.mark.parametrize(
     "simulator,executable,version,option,conditional",
     [

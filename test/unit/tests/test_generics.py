@@ -209,3 +209,102 @@ def test_sequencer_test_case_parameter(sim_env, tb_path):
         assert rt == 0, "Check: successful run"
         assert num_failing_tests == 0, "Check: number of failing tests"
         assert num_passing_tests == 4, "Check: number of passing tests"
+
+
+def test_testcase_generic_combined_with_other_generics(sim_env, tb_path):
+    """
+    Generics given together with the testcase identifier (GC_TESTCASE) must be
+    kept, regardless of where the testcase identifier is placed in the list.
+    """
+    from hdlregression.hdlregression_pkg import list_testcases
+
+    clear_output()
+    hr = HDLRegression(simulator=sim_env["simulator"])
+
+    filename = get_file_path(tb_path + "/tb_generics.vhd")
+    hr.add_files(filename, "testcase_lib")
+
+    hr.add_generics(entity="tb_generics", generics=["GC_TESTCASE", "testcase_1"])
+    hr.add_generics(entity="tb_generics", generics=["GC_TESTCASE", "testcase_2", "GC_GENERIC_2", 1])
+    hr.add_generics(entity="tb_generics", generics=["GC_GENERIC_1", 2, "GC_TESTCASE", "testcase_2"])
+
+    hr.settings.set_list_testcase(True)
+    hr.start()
+
+    tests = hr.runner.testbuilder.get_list_of_tests_to_run()
+    assert len(tests) == 3, "check number of tests"
+
+    assert tests[0].get_tc() == "testcase_1"
+    assert tests[0].get_gc_str() == "-gGC_TESTCASE=testcase_1"
+
+    assert tests[1].get_tc() == "testcase_2"
+    assert tests[1].get_gc_str() == "-gGC_TESTCASE=testcase_2 -gGC_GENERIC_2=1"
+
+    assert tests[2].get_tc() == "testcase_2"
+    assert tests[2].get_gc_str() == "-gGC_TESTCASE=testcase_2 -gGC_GENERIC_1=2"
+
+    tc_list = list_testcases(hr.runner)
+    assert "Generics: GC_GENERIC_2=1" in tc_list
+    assert "Generics: GC_GENERIC_1=2" in tc_list
+    assert "GC_TESTCASE" not in tc_list
+
+
+@pytest.mark.modelsim
+def test_verilog_testcase_generic_combined_with_other_generics(sim_env, tb_path):
+    """
+    Verilog: generic lists containing the testcase identifier must create tests,
+    and generic lists with more than one generic must be kept intact.
+    """
+    if not sim_env["modelsim"]:
+        pytest.skip("Modelsim not installed")
+
+    clear_output()
+    hr = HDLRegression(simulator="modelsim")
+
+    filename = get_file_path(tb_path + "/tb_verilog.v")
+    hr.add_files(filename, "verilog_lib")
+
+    hr.add_generics(entity="tb_verilog_testcase", generics=["GC_TESTCASE", "testcase_1"])
+    hr.add_generics(entity="tb_verilog_testcase", generics=["GC_TESTCASE", "testcase_2", "GC_DUMMY", "bar"])
+    hr.add_generics(entity="tb_verilog_testcase", generics=["GC_DUMMY", "baz", "GC_TESTCASE", "testcase_3"])
+
+    hr.settings.set_list_testcase(True)
+    hr.start()
+
+    tests = hr.runner.testbuilder.get_list_of_tests_to_run()
+    assert len(tests) == 3, "check number of tests"
+
+    assert tests[0].get_tc() == "testcase_1"
+    assert tests[0].get_gc_str() == "-gGC_TESTCASE=testcase_1"
+
+    assert tests[1].get_tc() == "testcase_2"
+    assert tests[1].get_gc_str() == "-gGC_TESTCASE=testcase_2 -gGC_DUMMY=bar"
+
+    assert tests[2].get_tc() == "testcase_3"
+    assert tests[2].get_gc_str() == "-gGC_TESTCASE=testcase_3 -gGC_DUMMY=baz"
+
+
+@pytest.mark.modelsim
+def test_verilog_multiple_generics_without_testcase(sim_env, tb_path):
+    """
+    Verilog: a generic list with several generics (no testcase identifier) is
+    crossed with all detected testcases and passed on unchanged.
+    """
+    if not sim_env["modelsim"]:
+        pytest.skip("Modelsim not installed")
+
+    clear_output()
+    hr = HDLRegression(simulator="modelsim")
+
+    filename = get_file_path(tb_path + "/tb_verilog.v")
+    hr.add_files(filename, "verilog_lib")
+
+    hr.add_generics(entity="tb_verilog_testcase", generics=["GC_DUMMY", "bar", "GC_UNKNOWN", 1])
+
+    hr.settings.set_list_testcase(True)
+    hr.start()
+
+    tests = hr.runner.testbuilder.get_list_of_tests_to_run()
+    assert len(tests) == 4, "check number of tests"
+    for test in tests:
+        assert test.get_gc_str() == "-gGC_TESTCASE=%s -gGC_DUMMY=bar" % test.get_tc()

@@ -531,43 +531,61 @@ def organize_libraries_by_dependency(project) -> None:
     if lib_changes is False:
         return True
 
-    # Organize by dependency - this value of i corresponds to
-    # how many values were sorted.
-    num_libraries = project.library_container.num_elements()
+    # Organize by dependency, i.e. a library is placed after the libraries
+    # it depends on. Libraries with no dependency between them keep the
+    # order they were added in, e.g. libraries with files that are not parsed.
     libraries = project.library_container.get()
+    lib_names = [lib.get_name() for lib in libraries]
 
-    swapped = True
-    while swapped:
-        swapped = False
+    # Count the dependencies each library has to other project libraries.
+    # Dependencies to libraries outside the project, i.e. ieee, are ignored.
+    in_degree = {}
+    for lib in libraries:
+        in_degree[lib.get_name()] = 0
+        for dep_lib_name in lib.get_lib_dep():
+            if dep_lib_name == lib.get_name():
+                continue
+            if dep_lib_name not in lib_names:
+                continue
+            in_degree[lib.get_name()] += 1
 
-        for i in range(num_libraries):
-            # Assume that the first item of the unsorted
-            # segment has no dependencies.
-            lowest_value_index = i
-            # This loop iterates over the unsorted items.
-            for j in range(i + 1, num_libraries):
-                check_lib = libraries[j]
-                with_lib = libraries[lowest_value_index]
+    sorted_libraries = []
+    while len(sorted_libraries) < len(libraries):
+        # Locate the first added library with all dependencies sorted.
+        next_lib = None
+        for lib in libraries:
+            if lib not in sorted_libraries and in_degree[lib.get_name()] == 0:
+                next_lib = lib
+                break
 
-                if check_lib.get_name() in with_lib.get_lib_dep():
-                    if with_lib.get_name() in check_lib.get_lib_dep():
-                        project.logger.error(
-                            "Recursive library dependency: %s and %s."
-                            % (check_lib.get_name(), with_lib.get_name())
-                        )
-                        continue
-                    lowest_value_index = j
-            # Swap values of the lowest unsorted element with the
-            # first unsorted element.
-            if i != lowest_value_index:
-                project.logger.debug(
-                    f"Swapping: {check_lib.get_name()} <-> {with_lib.get_name()}."
-                )
-                (libraries[i], libraries[lowest_value_index]) = (
-                    libraries[lowest_value_index],
-                    libraries[i],
-                )
-                swapped = True
+        # Recursive dependency - keep remaining libraries in added order.
+        if next_lib is None:
+            unsorted_libraries = [
+                lib for lib in libraries if lib not in sorted_libraries
+            ]
+            project.logger.error(
+                "Recursive library dependency: %s."
+                % (", ".join([lib.get_name() for lib in unsorted_libraries]))
+            )
+            sorted_libraries += unsorted_libraries
+            break
+
+        sorted_libraries.append(next_lib)
+
+        # Lower the in_degree for libraries that depend on next_lib.
+        for lib in libraries:
+            if lib is next_lib:
+                continue
+            if next_lib.get_name() in lib.get_lib_dep():
+                in_degree[lib.get_name()] -= 1
+
+    # Update library container with the sorted libraries.
+    project.library_container.empty_list()
+    project.library_container.add_element_from_list(sorted_libraries)
+    project.logger.debug(
+        "Library compile order: %s."
+        % (", ".join([lib.get_name() for lib in sorted_libraries]))
+    )
     return True
 
 

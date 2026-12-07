@@ -88,6 +88,10 @@ class Container:
                          if element.get_name().lower() != element_name.get_name().lower()]
         self.storage = temp_list
 
+    def remove_object(self, element) -> None:
+        """Remove this exact element, leaving others with the same name."""
+        self.storage = [item for item in self.storage if item is not element]
+
     def pop(self):
         if len(self.storage) > 0:
             element = self.storage[0]
